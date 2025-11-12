@@ -24,39 +24,51 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
 
-
-
   @override
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  int? _textureId;
 
   @override
   void initState() {
     super.initState();
-    NativeEntry.hello();
+    _createTexture();
+  }
+
+  Future<void> _createTexture() async {
+    final textureId = await NativeOpenGL.createTexture();
+    setState(() {
+      _textureId = textureId;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: const Text('Hello'),
+        child: _textureId == null
+            ? const Text('Creating texture...')
+            : Container(
+          width: 300,
+          height: 300,
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.red, width: 4),
+            color: Colors.grey,
+          ),
+          child: Texture(textureId: _textureId!),
+        ),
       ),
     );
   }
 }
 
-class NativeEntry {
+class NativeOpenGL {
   static const _channel = MethodChannel('com.example.opengl_android/native');
 
-  static void hello() async {
-    try {
-      await _channel.invokeMethod('entry');
-      print('Native method called successfully');
-    } catch (e) {
-      print('Error calling native method: $e');
-    }
+  static Future<int> createTexture() async {
+    final textureId = await _channel.invokeMethod('createTexture');
+    return textureId as int;
   }
 }

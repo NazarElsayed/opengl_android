@@ -1,8 +1,6 @@
 package com.example.opengl_android
 
-import android.content.Context
 import android.util.Log
-
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -10,7 +8,6 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
 
     companion object {
-
         init {
             try {
                 System.loadLibrary("opengl_native")
@@ -21,7 +18,7 @@ class MainActivity : FlutterActivity() {
         }
 
         @JvmStatic
-        external fun entry()
+        external fun setupSurface(surface: Any)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -32,7 +29,15 @@ class MainActivity : FlutterActivity() {
             "com.example.opengl_android/native"
         ).setMethodCallHandler { call, result ->
             when (call.method) {
-                "entry" -> result.success(entry())
+                "createTexture" -> {
+                    val textureEntry = flutterEngine.renderer.createSurfaceTexture()
+                    val surfaceTexture = textureEntry.surfaceTexture()
+                    surfaceTexture.setDefaultBufferSize(512, 512)
+
+                    setupSurface(surfaceTexture)
+
+                    result.success(textureEntry.id())
+                }
                 else -> result.notImplemented()
             }
         }
