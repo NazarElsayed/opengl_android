@@ -1,6 +1,8 @@
+
 package com.example.opengl_android
 
 import android.util.Log
+import android.view.Surface
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -18,7 +20,7 @@ class MainActivity : FlutterActivity() {
         }
 
         @JvmStatic
-        external fun setupSurface(surface: Any)
+        external fun setupSurface(surface: Surface)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -34,7 +36,9 @@ class MainActivity : FlutterActivity() {
                     val surfaceTexture = textureEntry.surfaceTexture()
                     surfaceTexture.setDefaultBufferSize(512, 512)
 
-                    setupSurface(surfaceTexture)
+                    // Create a Surface from the SurfaceTexture
+                    val surface = Surface(surfaceTexture)
+                    setupSurface(surface)
 
                     result.success(textureEntry.id())
                 }

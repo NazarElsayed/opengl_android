@@ -8,8 +8,9 @@ add_library(opengl_native SHARED
     entry.cpp
 )
 
-find_library(log-lib log)
-
 target_link_libraries(opengl_native
-    ${log-lib}
+    log
+    android
+    EGL
+    GLESv3
 )
