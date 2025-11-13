@@ -1,15 +1,10 @@
 #include <jni.h>
 
-#include <android/log.h>
-#include <android/native_window_jni.h>
-
 #include <EGL/egl.h>
 #include <GLES3/gl3.h>
 
 #include "OpenGLContext.h"
-
-#define LOGI(...) __android_log_print(ANDROID_LOG_INFO , "OpenGL_Native", __VA_ARGS__)
-#define LOGE(...) __android_log_print(ANDROID_LOG_ERROR, "OpenGL_Native", __VA_ARGS__)
+#include "Log.h"
 
 void TestContext(OpenGLContext &context) {
     const GLubyte* version  = glGetString(GL_VERSION);
