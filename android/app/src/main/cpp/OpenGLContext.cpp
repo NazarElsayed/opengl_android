@@ -88,23 +88,12 @@ void OpenGLContext::Cleanup() {
 
     if (m_display != EGL_NO_DISPLAY) {
         eglMakeCurrent(m_display, EGL_NO_SURFACE, EGL_NO_SURFACE, EGL_NO_CONTEXT);
-    }
-
-    if (m_display != EGL_NO_DISPLAY && m_context != EGL_NO_CONTEXT) {
-        eglDestroyContext(m_display, m_context);
-    }
-
-    if (m_display != EGL_NO_DISPLAY && m_surface != EGL_NO_SURFACE) {
-        eglDestroySurface(m_display, m_surface);
-    }
-
-    if (m_display != EGL_NO_DISPLAY) {
+        if (m_context != EGL_NO_CONTEXT) { eglDestroyContext(m_display, m_context); }
+        if (m_surface != EGL_NO_SURFACE) { eglDestroySurface(m_display, m_surface); }
         eglTerminate(m_display);
     }
 
-    if (m_window != nullptr) {
-        ANativeWindow_release(m_window);
-    }
+    if (m_window != nullptr) { ANativeWindow_release(m_window); }
 
     m_display = EGL_NO_DISPLAY;
     m_surface = EGL_NO_SURFACE;
