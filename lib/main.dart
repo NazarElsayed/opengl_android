@@ -47,18 +47,38 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: _textureId == null
-            ? const Text('Creating texture...')
-            : Container(
-          width: 300,
-          height: 300,
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.red, width: 4),
-            color: Colors.grey,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 100,
+        children: [
+          Center(
+            child: _textureId == null
+              ? const Text('Creating texture...')
+              : AspectRatio(
+              // This widget forces its child to have a 1:1 aspect ratio.
+              aspectRatio: 1.0,
+              child: Container(
+                // Width is now determined by the parent (Column),
+                // and height is calculated by AspectRatio.
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.red, width: 4),
+                  color: Colors.grey,
+                ),
+                child: Texture(textureId: _textureId!),
+              ),
+            ),
           ),
-          child: Texture(textureId: _textureId!),
-        ),
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              color: Colors.green,
+            ),
+            child: InkWell(
+              onTap: _createTexture,
+            )
+          )
+        ],
       ),
     );
   }

@@ -79,8 +79,6 @@ void OpenGLContext::Initialise(JNIEnv *env, jobject &surface) {
 void OpenGLContext::SwapBuffers() {
     if (!eglSwapBuffers(m_display, m_surface)) {
         LOGE("ERROR: eglSwapBuffers failed - error 0x%x", eglGetError());
-    } else {
-        LOGI("SUCCESS: Red frame rendered!");
     }
 }
 
