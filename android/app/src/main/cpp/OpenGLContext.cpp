@@ -3,6 +3,8 @@
 #include "Log.h"
 #include "OpenGLContext.h"
 
+#include <android/native_window_jni.h>
+
 OpenGLContext::OpenGLContext(JNIEnv *env, jobject &surface) {
     Initialise(env, surface);
 }
