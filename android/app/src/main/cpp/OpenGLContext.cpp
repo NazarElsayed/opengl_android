@@ -1,9 +1,9 @@
-#include "jni.h"
-
-#include "Log.h"
 #include "OpenGLContext.h"
 
+#include "jni.h"
 #include <android/native_window_jni.h>
+
+#include "Log.h"
 
 OpenGLContext::OpenGLContext(JNIEnv *env, jobject &surface) {
     Initialise(env, surface);
@@ -49,7 +49,7 @@ void OpenGLContext::Initialise(JNIEnv *env, jobject &surface) {
     EGLint num_configs;
     if (!eglChooseConfig(m_display, attribs, &config, 1, &num_configs) || num_configs < 1) {
         LOGE("ERROR: eglChooseConfig failed - error 0x%x, numConfigs=%d",
-             eglGetError(), num_configs);
+            eglGetError(), num_configs);
         return;
     }
 

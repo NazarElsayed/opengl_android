@@ -16,7 +16,9 @@ public:
     OpenGLContext(const OpenGLContext&) = delete;
     OpenGLContext& operator=(const OpenGLContext&) = delete;
 
-    bool isValid() { return m_initialised; };
+    [[nodiscard]]
+    bool isValid() const { return m_initialised; };
+
     void SwapBuffers();
 
 private:
