@@ -2,9 +2,9 @@
 #define OPENGL_ANDROID_RENDERER_H
 
 #include <memory>
+#include <jni.h>
 
-#include "jni.h"
-#include "OpenGLContext.h"
+#include "opengl_context.h"
 
 class Renderer {
 
@@ -13,6 +13,8 @@ public:
     static Renderer& GetInstance();
 
     void SetupSurface(JNIEnv *env, jobject &surface);
+    void CleanUp();
+    void TestContext();
 
 private:
 
@@ -22,7 +24,6 @@ private:
     ~Renderer();
 
     void OnDrawFrame();
-    void TestContext();
 };
 
 

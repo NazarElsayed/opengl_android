@@ -44,6 +44,10 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
+  Future<void> _updateTexture() async {
+    NativeOpenGL.updateTexture();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,11 +59,8 @@ class _MyHomePageState extends State<MyHomePage> {
             child: _textureId == null
               ? const Text('Creating texture...')
               : AspectRatio(
-              // This widget forces its child to have a 1:1 aspect ratio.
               aspectRatio: 1.0,
               child: Container(
-                // Width is now determined by the parent (Column),
-                // and height is calculated by AspectRatio.
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.red, width: 4),
                   color: Colors.grey,
@@ -75,7 +76,7 @@ class _MyHomePageState extends State<MyHomePage> {
               color: Colors.green,
             ),
             child: InkWell(
-              onTap: _createTexture,
+              onTap: _updateTexture,
             )
           )
         ],
@@ -88,7 +89,11 @@ class NativeOpenGL {
   static const _channel = MethodChannel('com.example.opengl_android/native');
 
   static Future<int> createTexture() async {
-    final textureId = await _channel.invokeMethod('createTexture');
+    final textureId = await _channel.invokeMethod('create');
     return textureId as int;
+  }
+
+  static void updateTexture() {
+    _channel.invokeMethod('update');
   }
 }

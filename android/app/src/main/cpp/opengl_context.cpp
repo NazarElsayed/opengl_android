@@ -1,9 +1,9 @@
-#include "OpenGLContext.h"
+#include "opengl_context.h"
 
-#include "jni.h"
+#include <jni.h>
 #include <android/native_window_jni.h>
 
-#include "Log.h"
+#include "log.h"
 
 OpenGLContext::OpenGLContext(JNIEnv *env, jobject &surface) {
     Initialise(env, surface);

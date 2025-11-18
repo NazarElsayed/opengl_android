@@ -1,10 +1,10 @@
-#ifndef OPENGL_ANDROID_OPENGLCONTEXT_H
-#define OPENGL_ANDROID_OPENGLCONTEXT_H
+#ifndef OPENGL_ANDROID_OPENGL_CONTEXT_H
+#define OPENGL_ANDROID_OPENGL_CONTEXT_H
 
-#include "jni.h"
+#include <jni.h>
 
-#include "EGL/egl.h"
-#include "GLES3/gl3.h"
+#include <EGL/egl.h>
+#include <GLES3/gl3.h>
 
 class OpenGLContext {
 
@@ -34,4 +34,4 @@ private:
     void Cleanup();
 };
 
-#endif //OPENGL_ANDROID_OPENGLCONTEXT_H
+#endif //OPENGL_ANDROID_OPENGL_CONTEXT_H
